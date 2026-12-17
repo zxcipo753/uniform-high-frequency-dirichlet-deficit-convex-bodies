@@ -1,0 +1,35 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint using the preferred citation."
+title: "A Uniform High-Frequency Dirichlet Deficit and Three-Dimensional Pólya Bounds on Convex Bodies"
+authors:
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/zxcipo753/uniform-high-frequency-dirichlet-deficit-convex-bodies"
+preferred-citation:
+  type: unpublished
+  title: "A Uniform High-Frequency Dirichlet Deficit and Three-Dimensional Pólya Bounds on Convex Bodies"
+  authors:
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - given-names: Qian
+      family-names: Peng
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-published: "2026-12-17"
+  version: "1.0.0"
+  url: "https://github.com/zxcipo753/uniform-high-frequency-dirichlet-deficit-convex-bodies"

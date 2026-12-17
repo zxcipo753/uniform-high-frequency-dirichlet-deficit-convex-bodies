@@ -1,0 +1,43 @@
+{
+  "title": "A Uniform High-Frequency Dirichlet Deficit and Three-Dimensional Pólya Bounds on Convex Bodies",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au",
+      "affiliations": []
+    }
+  ],
+  "description": "For bounded open convex bodies in each fixed dimension at least two, the Dirichlet counting function retains at least half of the negative second Weyl term, up to a uniform lower-order error, as frequency times inradius tends to infinity. No smoothness, curvature or eccentricity bound is imposed. The full two-term asymptotic holds along normalized Hausdorff-convergent sequences whose limit has a null set of periodic billiard rays, without a prescribed convergence rate. The proof combines unitary half-wave propagation, an average collision count and a boundary layer estimate. In dimension three, a surface deficit at large frequency times diameter yields strict Dirichlet Pólya inequalities above a uniform index and at every frequency for sufficiently elongated bodies. In every dimension at least three, a sufficiently large two-dimensional disk in wavelength units yields a surface deficit. The corresponding diameter estimate is equivalent to a strict Riesz mean bound of order one half in codimension one. Strict all-frequency Pólya is Hausdorff open, with a uniform relative neighborhood of all right convex prisms in dimension three.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Dirichlet Laplacian",
+    "Pólya conjecture",
+    "Weyl law",
+    "convex bodies",
+    "billiard flow",
+    "Riesz means"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/uniform-high-frequency-dirichlet-deficit-convex-bodies",
+      "scheme": "url",
+      "relation": "isSupplementedBy"
+    },
+    {
+      "identifier": "10.5281/zenodo.25319549",
+      "scheme": "doi",
+      "relation": "references"
+    }
+  ]
+}

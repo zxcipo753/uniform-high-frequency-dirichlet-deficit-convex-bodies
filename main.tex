@@ -1,0 +1,1661 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A Uniform High-Frequency Dirichlet Deficit and Three-Dimensional Pólya Bounds on Convex Bodies},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Div}{div}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sphere}{\mathbb S^{d-1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fourth}{\tfrac14}
+\newcommand{\eighth}{\tfrac18}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+
+\title{A Uniform High-Frequency Dirichlet Deficit and Three-Dimensional Pólya Bounds on Convex Bodies}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the Dirichlet counting function of a bounded open convex set in
+dimension at least two, we obtain a deficit of at least half the second
+Weyl term, up to a uniform lower-order error, as the product of frequency
+and inradius tends to infinity. The proof compares the unitary half-wave
+group with free propagation up to the first return to an oriented chord.
+An average collision count bounds the cost of this comparison. Along
+sequences converging to a body with a null set of periodic rays we recover
+the full second term, without a rate of convergence of the bodies. In
+dimension three a separate argument for long bodies gives strict Dirichlet
+Pólya inequalities above an absolute index and at every frequency for
+sufficiently elongated bodies. In higher dimensions we treat two long
+directions and characterize the corresponding one-direction estimate by
+a strict Riesz mean inequality of order one half in codimension one.
+\end{abstract}
+
+\section{Results and strategy}\label{sec:results}
+
+Let $K\subset\R^d$ be a nonempty bounded open convex set, referred to as
+a convex body. We write $V=|K|$, $S=\mathcal H^{d-1}(\partial K)$,
+$r=r(K)$ for its inradius and $D=\diam K$. Put
+\[
+ L_j=\frac{\omega_j}{(2\pi)^j},\qquad
+ \omega_j=|\{x\in\R^j:|x|<1\}|,\qquad
+ N(k)=N_K(k)=\#\{j:\lambda_j(K)\le k^2\},
+\]
+where $0<\lambda_1(K)\le\lambda_2(K)\le\cdots$ are the eigenvalues of
+$-\Delta_K^D$, repeated with multiplicity. Frequencies $k$ are positive,
+and $s_+=\max(s,0)$. With this inclusive convention, strict Dirichlet
+Pólya at all frequencies means
+\[
+ N(k)<L_dVk^d\quad(k>0),\qquad\text{equivalently}\qquad
+ j<L_dV\lambda_j(K)^{d/2}\quad(j\ge1).
+\]
+The question goes back to Pólya \cite{P54,P61}. For a fixed smooth body
+with a null set of periodic billiard rays, the two-term Weyl law
+\cite{Ivrii} predicts more than the sign: the deficit is asymptotic to
+$L_{d-1}Sk^{d-1}/4$. Can one retain a definite fraction of this term
+without a dynamical hypothesis, even as the body varies with the
+frequency?
+
+The natural large parameter for this question is $kr$. Indeed,
+\[
+ \frac{1}{kr}\le\frac{Sk^{d-1}}{Vk^d}\le\frac{d}{kr} .
+\]
+The lower bound follows by integrating the areas of the inner parallel
+surfaces, each at most $S$, up to depth $r$. The upper bound follows by
+integrating $(x-x_0)\cdot\nu\ge r$ over the boundary, with $x_0$ an
+incenter and $\nu$ the outward unit normal. A vanishing relative error in the leading
+Weyl law does not suffice to determine the sign at the boundary scale.
+
+\begin{theorem}[Theorem A]\label{thm:A}
+For each fixed $d\ge2$, uniformly over all convex bodies in $\R^d$,
+as $kr\to\infty$,
+\begin{equation}\label{eq:A}
+ \left|N(k)-L_dVk^d+\fourth L_{d-1}Sk^{d-1}\right|
+ \le \bigl(\eighth+o(1)\bigr)L_{d-1}Sk^{d-1}.
+\end{equation}
+There is no smoothness, curvature or eccentricity hypothesis.
+
+Suppose in addition that, after rescaling to inradius one and translating,
+the closures of a sequence of bodies converge in Hausdorff distance to
+a bounded convex body whose periodic billiard rays have measure zero in
+position and direction. Then along that sequence, whenever $kr\to\infty$,
+\[
+ N(k)=L_dVk^d-\fourth L_{d-1}Sk^{d-1}+o(Sk^{d-1}).
+\]
+No rate of convergence relative to the wavelength is required. In
+particular the limit may be any full-dimensional polytope.
+\end{theorem}
+
+The first assertion retains at least half of the negative second term
+in the limit. It does not assert a uniform two-term asymptotic. In the
+second assertion one may equally start with unscaled bodies converging
+to a body with interior, since the inradii then converge to a positive
+number.
+
+\begin{theorem}[Theorem B]\label{thm:B}
+In dimension three there are absolute constants $D_0<\infty$ and $c>0$
+such that
+\begin{equation}\label{eq:B}
+ kD\ge D_0\qquad\Longrightarrow\qquad
+ N(k)\le (L_3Vk^3-cSk^2)_+ .
+\end{equation}
+There is an absolute $K_0$ such that $j<L_3V\lambda_j(K)^{3/2}$ for
+every $j\ge K_0$ and every such $K$. There is also an absolute $A<\infty$
+such that strict Dirichlet Pólya holds at every frequency if $D/r\ge A$.
+\end{theorem}
+
+The constants in Theorem~B are not effective. Its only planar spectral
+input is the ordinary Dirichlet Pólya bound on convex sets, available
+from Tang and Wang \cite{TW} or from the self-contained argument in
+\cite[\S\S 2--3]{WP} followed by outer approximation. Neither Theorem~A
+nor the two-long-direction estimate of Theorem~C in
+Section~\ref{sec:classes} uses either planar result.
+
+In every $d\ge3$ Theorem~C gives a surface deficit as soon as the
+body contains a two-dimensional disk of sufficiently large radius in
+wavelength units. Section~\ref{sec:classes} also gives an exact criterion
+for replacing that radius by the diameter, proves Hausdorff openness of
+strict Pólya in every $d\ge2$, and exhibits a uniform relative neighborhood
+of all three-dimensional right convex prisms. These results leave a
+bounded range of frequencies and shapes undecided in dimension three.
+
+\subsection*{How the coefficient arises}
+We use the unitary half-wave group itself. A packet on a short interval
+of an oriented line has vanishing limiting return amplitude after it
+leaves that interval and before it comes back to the same \emph{oriented}
+chord. Truncating the time comparison at $T$ costs $\pi/T$ in frequency
+on either side of a spectral step. Outside a null set each periodic
+orbit has at least four impacts. The integral of the number of impacts
+in time $T$ is $T\omega_{d-1}S$; thus the surviving error coefficient is
+\[
+ \frac{\pi}{(2\pi)^d}\frac{\omega_{d-1}}4=\frac{L_{d-1}}8 .
+\]
+To make this argument uniform we first prove conservation of transverse
+flux at a single regular point of a limiting table, even for measures
+singular in the point of impact. We then separate a wavelength-scale
+boundary layer, which gives the full negative boundary coefficient, from
+the interior trace. A power estimate between these scales is essential:
+a bound of constant size at each intermediate scale would lose a logarithm.
+
+\begin{remark}[A diagnostic]
+At frequency one let $W=|K|/(6\pi^2)$ and consider the undressed
+plane-wave Gram generator on $L^2(\mathbb S^2,\dd\omega/(4\pi))$,
+\[
+ G(t)=6\pi Wt^2\int_{\partial K}|f_{tx}\rangle\langle f_{tx}|\,
+       \frac{x\cdot\nu(x)}{3|K|}\dd S(x),\qquad
+ f_x(\omega)=\ee^{\ii\omega\cdot x}.
+\]
+For the centered ball of radius $\pi$ and cube of side $\sqrt3\,\pi$,
+both with $\lambda_1=1$, the rational bounds in
+\texttt{verify/transport\_checks.py} give
+\[
+ \frac{1}{2\pi}\int_0^1\norm{G(t)}\dd t\le
+ \begin{cases}
+  0.849334 & \text{for the ball},\\
+  0.964699 & \text{for the cube}.
+ \end{cases}
+\]
+Thus even the first full turn is out of reach for this transport, despite
+the prescribed trace. This motivates the use of unitary half-wave
+propagation rather than a Gram model or an identification of the exterior
+scattering phase with volume. No numerical check is used in any proof.
+\end{remark}
+
+\subsection*{Conventions}
+For Theorem~A we start with smooth convex bodies, take $r=1$ and set
+$h=1/k$. Local arguments do not require the normalization. Their constants
+are independent of derivatives of the smooth boundary; local limits may
+be nonsmooth or unbounded. Write
+\[
+ P=\sqrt{-\Delta^D},\qquad B=P-h^{-1},\qquad E=\ind_{\{B\le0\}},
+ \qquad D_x=-\ii\nabla .
+\]
+The subscript $0$ denotes the full-space operator. We extend functions
+by zero as needed, take inner products linear in the first factor and use
+$L^2$ norms unless indicated otherwise. The measure $\dd\omega$ on
+$\sphere$ is ordinary surface area. Constants denoted by $C$ may change
+from line to line.
+
+\section{A uniform boundary estimate}\label{sec:boundary}
+
+Let $v$ satisfy the Dirichlet condition on a smooth convex domain and
+suppose
+\begin{equation}\label{eq:quasi}
+ f=(-h^2\Delta-1)v,\qquad \norm v+\norm{h\nabla v}\le C,
+ \qquad \norm f\le Ch .
+\end{equation}
+We may work with smooth functions throughout. In a fixed ball write
+$x=(y,z)$ in orthonormal coordinates and suppose that the domain lies
+above a convex graph $z=g(y)$ of slope at most $\epsilon$, with
+$\epsilon$ sufficiently small. Put $s=z-g(y)$. All local conclusions
+refer to a smaller chart.
+
+\begin{lemma}\label{lem:boundary}
+The local boundary integral of $|h\partial_\nu v|^2$ is at most $C'$.
+For centers $q$ in the smaller chart and fixed sufficiently small $a>0$,
+\[
+ \limsup_{h\to0}\int_{B_a(q)\cap K}(|v|^2+|h\nabla v|^2)\dd x\le C'a .
+\]
+For each fixed $J>0$ one has
+\begin{equation}\label{eq:strip}
+ \limsup_{h\to0}h^{-1}\int_{B_a(q)\cap\{0<s<Jh\}}|h\partial_z v|^2\dd x
+ \le C'_J .
+\end{equation}
+The limsup constants are independent of $a$; $h$ tends to zero first.
+At fixed chart and cutoff sizes the estimate in \eqref{eq:strip} holds
+without the limsup for $0<h\le1$, with a constant polynomial in the
+bounds in \eqref{eq:quasi}. The boundary and strip estimates also hold
+for functions supported in large graph charts, independently of the size
+of the support, with cutoffs of uniformly bounded derivatives.
+\end{lemma}
+
+\begin{proof}
+For a real vector field $X$, integration by parts gives the Rellich
+identity (volume integrals are over the domain)
+\begin{equation}\label{eq:rellich}
+ \begin{aligned}
+ \int_{\partial K}X\cdot\nu\,|h\partial_\nu v|^2\dd S
+ &=2\int DX[h\nabla v,h\nabla\bar v]
+   +\int \Div X\,(|v|^2-|h\nabla v|^2)\\
+ &\quad -2\Re\int f X\cdot\nabla\bar v .
+ \end{aligned}
+\end{equation}
+Here $\nu$ is the outward unit normal and the quadratic form uses the
+symmetric part of $DX$. Taking $X$ to be $-e_z$ times a nonnegative
+cutoff gives the boundary bound. Testing the equation against
+$(\Div X)\bar v$ rewrites the middle term on the right as
+\begin{equation}\label{eq:div}
+ -\frac{h^2}{2}\int \Delta\Div X\,|v|^2
+ -\Re\int f(\Div X)\bar v .
+\end{equation}
+Now take a fixed cutoff times the gradient of
+$(a^2+|x-q|^2)^{1/2}$. Its Hessian before cutoff is positive and at least
+$(c/a)I$ in $B_a(q)$. The cutoff errors are bounded and \eqref{eq:div}
+tends to zero for fixed $a$. This gives the asserted gradient mass
+bound. Testing the equation with $\bar v$ times a cutoff on $B_{2a}(q)$
+gives the mass bound for $v$ as well.
+
+For the strip estimate extend $g$ by the supremum of its supporting
+planes, preserving the slope bound. Choose a smooth probability density
+$\psi$ supported in the unit ball of $\R^{d-1}$ and define $b=b(x)$ by
+\[
+ G(y,b)=\int g(y-bu)\psi(u)\dd u,\qquad b+G(y,b)=h+z .
+\]
+Since $|G_b|\le\epsilon$, there is a unique positive solution on the
+domain, with $b\asymp h+s$. Joint convexity of $G$ shows that the
+positive part of the hypograph, given by $b+G(y,b)\le h+z$, is convex.
+Thus $b(x)$ is concave. Moreover,
+\[
+ \nabla b=e_z+O(\epsilon),\qquad
+ |\nabla^j b|\le C_j\epsilon b^{1-j}\quad(2\le j\le4).
+\]
+Indeed, for a derivative of order $j\ge1$ of $G$ differentiate the
+scaled convolution kernel and subtract $g(y)$ under that kernel. This
+gives the bound $C_j\epsilon b^{1-j}$; implicit differentiation gives
+the asserted estimates for $b$.
+
+Take $X=\chi^2Y$, where $Y=-h\nabla b/b$ and $\chi$ is one on $B_{2a}$,
+supported in $B_{4a}$, with derivatives bounded by $C_j a^{-j}$. Then
+\[
+ DY\ge h b^{-2}\nabla b\otimes\nabla b,\qquad
+ \Delta\Div Y=(6+O(\epsilon))h b^{-4} .
+\]
+Set
+\[
+ I=\int\chi^2 h^3 b^{-2}|\nabla b\cdot\nabla v|^2,\qquad
+ J_0=\int\chi^2 h^3 b^{-4}|v|^2 .
+\]
+Equations \eqref{eq:rellich} and \eqref{eq:div} give
+\begin{equation}\label{eq:IJ}
+ 2I\le (3+C\epsilon)J_0+O(1)+o_a(1),
+\end{equation}
+where $o_a(1)\to0$ as $h\to0$ for fixed $a$. In fact $|Y|+h|DY|\le C$
+controls the source terms, with an additional $O(h/a)$ for the cutoff.
+The first derivative of the cutoff in $DX$ costs at most
+$Ca^{-1}\int_{B_{4a}}|h\nabla v|^2$. Terms in \eqref{eq:div} with
+$j=1,2,3$ cutoff derivatives cost at most
+$Ca^{-j}h^{j-1}\int_{B_{4a}}|v|^2$. These costs have bounded limsup by
+the local mass estimate. For fixed cutoff sizes, \eqref{eq:quasi} alone
+bounds them.
+
+Integrating the divergence of $\chi^2 h^3 b^{-3}\nabla b$ against
+$|v|^2$ gives, with no boundary term,
+\[
+ (3-C\epsilon)J_0\le 2\sqrt{I J_0}+O(1)+o_a(1).
+\]
+Here the cutoff term is at most $Ca^{-1}\int_{B_{4a}}|v|^2$. Since
+$3\cdot 4/9<2$, this inequality and \eqref{eq:IJ} bound both $I$ and
+$J_0$ for sufficiently small slope. In particular, on $B_{2a}$ the
+mass in $0<s<(J+2)h$ is $O_J(h)$. Test the equation with $\bar v$ times
+a squared cutoff supported in this strip and ball, equal to one on the
+strip and ball in \eqref{eq:strip}, with height derivative $O(1/h)$.
+The Dirichlet condition and Cauchy's inequality give an $O_J(h)$ bound
+even for the integral of $|h\nabla v|^2$ there. The constants at fixed
+cutoffs are polynomial by the same estimates, which involve only global
+norms and cutoff derivative bounds, not the support size.
+\end{proof}
+
+\begin{corollary}[Translations]\label{cor:translation}
+Write $\tau_\eta v(x)=v(x+h\eta)$ on zero extensions. If $|\eta|\le J$
+and $|\eta_z|\le\epsilon J$, then
+\begin{equation}\label{eq:shift}
+ \limsup_{h\to0} h^{-2}\int_{\partial K\cap B_a(q)}|\tau_\eta v|^2\dd S
+ \le C_J\epsilon .
+\end{equation}
+For balls shrinking about a regular point one may take the slope on
+$B_{10a}(q)$, with constants independent of $a$. For fixed cutoffs or
+support in a large graph the bound holds without the limsup, with
+polynomial dependence as in Lemma~\ref{lem:boundary}.
+\end{corollary}
+
+\begin{proof}
+The shift enters the domain by at most $2\epsilon Jh$ vertically.
+Integrate $\partial_zv$ from the graph at the shifted horizontal
+coordinate and apply Cauchy's inequality. After a horizontal change of
+variables the bound follows from \eqref{eq:strip} on a slightly larger
+ball. For shrinking balls use a fixed larger chart for the boundary
+and local mass estimates, and only the smaller chart for the strip
+multiplier. For arbitrary fixed $\eta$ the same proof with penetration
+$O_\eta(h)$ gives a bound $C_\eta$ instead of $C_J\epsilon$.
+\end{proof}
+
+\section{Propagation through an individual regular impact}\label{sec:impact}
+
+Suppose smooth convex domains $K_h$ converge locally to a convex body
+$K_*$ with interior. Here we use local convergence of closed sets, or
+equivalently local uniform convergence of their distance functions. Compact
+subsets of the interior are eventually interior, as follows by enclosing
+each point in a small simplex with vertices in the limit and approximating
+the vertices. A regular boundary point is one with a unique supporting
+unit normal. In coordinates adapted to such a point there are charts as
+in Section~\ref{sec:boundary}, with slopes tending to zero as the chart
+shrinks, uniformly for sufficiently small $h$. Indeed a limit of supporting
+normals is supporting. Projection along the limiting normal gives graphs
+over a neighborhood: use the interior and exterior points on the normal
+line, convexity and an interior cone. Uniqueness of the limiting normal
+then gives the slope assertion.
+
+Consider packets $v_h(t)=\ee^{-\ii tB}v_h(0)$ of bounded norm with
+\begin{equation}\label{eq:moments}
+ \norm{B^j v_h(0)}\le C_j\qquad(j=1,2).
+\end{equation}
+Equation \eqref{eq:quasi} holds uniformly in time, and
+\[
+ \ii\partial_t v_h=Qv_h+O_{L^2}(h),\qquad
+ Q=\frac{h^2P^2-1}{2h}=B+\frac h2 B^2 .
+\]
+We give the measure argument in detail; no billiard parametrix uniform
+over the domains will be needed.
+
+\subsection{Phase space measures and a translated identity}
+On a subsequence there are positive measures $\mu_t$, weakly continuous
+on compact tests, such that for $a\in C_c^\infty(\R^d)$,
+\begin{equation}\label{eq:measure}
+ \int a(x)\bar v_h(t,x)\tau_\eta v_h(t,x)\dd x
+ \longrightarrow \int a(x)\ee^{\ii\eta\cdot\xi}\dd\mu_t(x,\xi).
+\end{equation}
+To see this, use the positive measures
+\[
+ (2\pi h)^{-d}\left|\int \ee^{-\ii x\cdot\xi/h}
+       \phi_{\sqrt h}(x-y)v_h(t,x)\dd x\right|^2\dd y\dd\xi,
+\]
+where $\phi_l$ is a real compactly supported smooth window rescaled to
+width $l$ and unit $L^2$ norm. Plancherel and \eqref{eq:quasi} bound
+the masses and second moments in $\xi$. Fourier inversion gives the
+left side of \eqref{eq:measure} up to $o(1)$, since the shift is $O(h)$
+and the window width is $\sqrt h$. By \eqref{eq:moments} the packets are
+uniformly Lipschitz in time in $L^2$, so a diagonal extraction on compact
+time intervals suffices. With one $hD_x$ on the shifted function the
+same computation inserts $\xi$ on the right: window derivatives cost
+$O(\sqrt h)$ and the second moment controls first-moment tails.
+
+In the interior and the regular charts these measures are supported on
+$|\xi|=1$. For a fixed local cutoff the residual of the zero extension
+under $-h^2\Delta-1$ is $O(\sqrt h)$ in $H_h^{-1}$, the Fourier norm with
+multiplier $(1+|hD_x|^2)^{-1/2}$. In fact the cutoff commutator is
+$O_{L^2}(h)$ and the additional distribution is $h(h\partial_\nu v_h)$
+times boundary measure, up to sign and cutoff. Use the boundary estimate
+of Lemma~\ref{lem:boundary} and the vertical-line trace inequality
+\[
+ \norm{w|_{\partial K_h}}_2\le C h^{-1/2}
+       (\norm w+\norm{h\nabla w}).
+\]
+The squared residual norm controls the scaled Fourier mass with weight
+$(|\xi|^2-1)^2/(1+|\xi|^2)$. Off any neighborhood of the unit sphere
+this forces the mass to vanish, including its second moment at infinity.
+The assertion for the windows follows since their scaled momentum width
+tends to zero.
+
+Put $\mu=\dd t\,\mu_t$. In the interior,
+$(\partial_t+\xi\cdot\nabla_x)\mu=0$. More precisely, let $a(t,x)$ be
+smooth, supported in $[-T,T]\times B_l(q)$ in a regular chart and let
+$\eta$ be tangent to its reference plane. If the slope on the enlarged
+ball is at most $\epsilon$, then
+\begin{equation}\label{eq:transport}
+ \left|\int (\partial_t+\xi\cdot\nabla_x)a(t,x)\,
+               \ee^{\ii\eta\cdot\xi}\dd\mu\right|
+ \le C_{\eta,T}\norm a_\infty\sqrt\epsilon .
+\end{equation}
+Indeed differentiate the pairing in \eqref{eq:measure} before taking
+limits, use $Q$ and integrate by parts on the two translated domains.
+The spatial bulk commutator in the expectation is
+\[
+ \nabla a\cdot hD_x\tau_\eta-\frac{\ii h}{2}(\Delta a)\tau_\eta .
+\]
+Each boundary term is bounded, on a slightly enlarged spatial support, by
+\[
+ (2h)^{-1}\norm a_\infty\norm{h\partial_\nu v_h}_{L^2(\partial K_h)}
+                    \norm{\tau_{\pm\eta}v_h}_{L^2(\partial K_h)} .
+\]
+Apply \eqref{eq:shift}. Equivalently pair the distributional Laplacians
+with the $H^1$ zero extensions; no edge terms arise where the boundaries
+intersect. Derivatives of a fixed test occur only in errors vanishing
+with $h$ and in the displayed transport operator. Thus the constant on
+the right of \eqref{eq:transport} is independent of the shrinking radius.
+For arbitrary fixed $\eta$ the same bound holds without $\sqrt\epsilon$.
+In the interior the boundary terms disappear for all $\eta$, yielding
+the transport equation by Fourier uniqueness.
+
+\subsection{Flux at a point}
+\begin{lemma}\label{lem:flux}
+At any regular $q\in\partial K_*$, the incoming and outgoing crossing
+measures restricted to the endpoint $q$ agree in hitting time and
+tangential momentum on the open unit disk of the tangent plane. In
+particular transverse mass on a single incoming ray continues on its
+specular reflection, with the same time parametrization.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:transport} take $a(t,x)=b_0(t)\theta(|x-q|/l)$, with
+$b_0\in C_c^\infty(\R)$ and $\theta$ smooth, equal to one near zero and
+zero outside $[0,1)$ on the positive half-line. The time derivative
+term is $O(l)$ by the local mass bound. Define signed measures $\sigma_l$
+on the sphere by
+\[
+ \int F\dd\sigma_l=\int F(\xi)b_0(t)\,
+     \xi\cdot\nabla_x\theta(|x-q|/l)\dd\mu(t,x,\xi).
+\]
+The same mass bound gives uniformly bounded total variation. As
+$l\downarrow0$ their projections onto the tangent plane in \emph{momentum}
+tend weakly to zero: the exponential tests tend to zero by
+\eqref{eq:transport} and the slope tends to zero. It suffices to identify
+this limit over compact subsets of the open unit disk.
+
+The corresponding velocities are uniformly transverse in a sufficiently
+small chart. We first show that there is no boundary mass in these cones.
+For each fixed $\eta$ use the sup-norm bound without $\sqrt\epsilon$
+following \eqref{eq:transport}; no assertion for arbitrary momentum
+cutoffs is needed. Write $g$ for the limiting graph. Test with a fixed
+smooth factor times
+\[
+ (z-g_m(y))\rho\bigl((z-g_m(y))/\delta\bigr),
+\]
+where $\rho$ is one near zero and compactly supported, and $g_m$ is a
+smooth mollification with uniform error $o(\delta)$. The functions tend
+uniformly to zero and their derivatives stay bounded. Only mass on the
+graph can contribute to the limit. Against the space-time marginal of
+the boundary mass extract a weak-star limit $p(t,x)$ of $\nabla g_m$,
+bounded by the slope. Disintegrating in momentum, we can test this weak-star
+convergence against the conditional momentum averages. The resulting
+identity for every exponential, by Fourier uniqueness, is
+\[
+ (\xi_z-p\cdot\xi_y)\mu|_{\partial K_*}=0 .
+\]
+It excludes both transverse cones, including at nonsmooth points of the
+graph.
+
+In the interior, change variables to $(t,x-t\xi,\xi)$. Straight transport
+is constancy on open line intervals. In each transverse cone parametrize
+each line near the graph by its unique nearby endpoint, crossing time and
+velocity. The measure is a crossing measure in these parameters times
+Lebesgue measure in flight time. On a smaller patch and compact times the
+crossing measure is finite, since each such segment has uniformly positive
+length in the larger patch.
+
+Integrate $\xi\cdot\nabla_x\theta$ along each segment. Its absolute
+integral is bounded by twice the total variation of $\theta$; the limit
+with the time factor is zero unless the endpoint is $q$. At $q$ it is
+$+b_0$ at the hitting time on an incoming segment and $-b_0$ there on an
+outgoing segment. Dominated convergence therefore identifies the zero
+limit of the projected measures with equality of the two crossing
+measures \emph{at $q$}, in time and tangential momentum. Each side has
+just one possible normal momentum over a point in the open disk, and
+the two normal components are opposite. This proves the assertion
+without positing a flux density relative to surface measure at $q$.
+\end{proof}
+
+\subsection{The return test}
+\begin{proposition}\label{prop:return}
+Suppose the initial packets have uniformly compact spatial support and
+all their limiting mass is carried by an interval of length $b$ on a
+single oriented interior line with velocity $\omega$, away from the
+boundary. Assume its two-sided orbit has only regular impacts and
+finitely many on compact time intervals. Let $\tau$ be its least positive
+period in position and velocity, with $\tau=\infty$ if it is not periodic.
+Then
+\begin{equation}\label{eq:return}
+ \ip{\ee^{-\ii tB}v_h(0)}{v_h(0)}\longrightarrow0
+ \qquad (b<|t|<\tau-b).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Interior transport propagates the initial measure up to the first
+endpoint. On each open oriented chord the measure has the product
+description in the preceding proof, with the crossing measure in retarded
+time. Lemma~\ref{lem:flux} identifies that measure across each endpoint,
+even on the singleton consisting of the given endpoint and tangential
+momentum. Thus the measure on the chord can equally be followed backwards
+along characteristics to time zero. Only finitely many substitutions are
+needed on a compact time interval. Interior transport for a short time
+about zero identifies the starting measure by weak continuity. This
+propagates the entire initial mass to the successive open chords for
+almost every time: the hitting times have zero Lebesgue measure for each
+initial position, and the propagated mass already exhausts the conserved
+norm squared.
+
+By uniqueness and reversibility a return to the same oriented chord after
+an impact entails periodicity. In the range in \eqref{eq:return} the
+transported and original intervals are disjoint in phase space. For almost
+every such time the window representation and Cauchy--Schwarz give zero
+limiting inner product: localize first to a neighborhood of the initial
+support and then shrink it, using tightness of the initial windows. The
+equicontinuity from \eqref{eq:moments} gives the result at every time in
+the stated range. This applies on every extracted subsequence.
+\end{proof}
+
+\section{The average collision count}\label{sec:collisions}
+
+\begin{lemma}\label{lem:count}
+For a convex limiting table with interior, almost every $(x,\omega)$ in
+the interior phase space has a unique regular billiard orbit with locally
+finitely many collisions. Rays escaping to infinity are allowed. Let
+$C_T(x,\omega)$ count impacts in $(0,T)$. For a bounded table,
+\begin{equation}\label{eq:collision}
+ \int_{K\times\sphere}C_T(x,\omega)\dd x\dd\omega=T\omega_{d-1}S .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Parametrize an oriented flight by a boundary endpoint, velocity and
+flight time. Projection on $\omega^\perp$ and Fubini give the Jacobian
+$|\omega\cdot\nu|$. Nonregular points have surface measure zero by
+Lipschitz boundary charts; a line through the interior is transverse at
+each finite endpoint. The flight map preserves boundary flux measure by
+the same projection, and reflection preserves it by orthogonality. In a
+bounded table the total incoming flux is $\omega_{d-1}S$, by projecting
+the hemisphere onto the unit disk.
+
+Recurrence of the billiard map for this finite measure on the sets of
+flight length $>1/n$ gives divergent sums of successive flight lengths
+in each time direction almost everywhere. The map and its inverse are
+defined off null sets at every finite iterate by flux invariance. This
+proves completeness. Integrating over an impact and its time in $(0,T)$
+and following the flow back to zero gives \eqref{eq:collision}, counting
+each impact with its multiplicity. For unbounded tables intersect with
+successively larger balls, keeping initial positions and times bounded
+before taking a countable exhaustion.
+\end{proof}
+
+A one-impact orbit cannot be periodic. A two-impact period requires normal
+incidence, a flux-null condition for $d\ge2$. These observations alone
+would suffice with $1/6$ in place of $1/8$ in \eqref{eq:A}. For the
+stronger constant we need the following fact for possibly nonsmooth
+limiting tables.
+
+\begin{lemma}[Triangles]\label{lem:triangle}
+The regular three-impact periodic orbits have measure zero.
+\end{lemma}
+
+\begin{proof}
+We use the perimeter Hessian obstruction of the period-three problem;
+compare Rychlik \cite{Rychlik}, Vorobets \cite{Vorobets} and, for the
+planar curvature identity and its differentiation, Merenkov and
+Zharnitsky \cite{MZ}. We give the density argument for arbitrary convex
+graphs.
+
+By Alexandrov's theorem \cite{Alex} almost every point in a boundary chart has a
+quadratic expansion. There the gradient is differentiable relative to
+the set of regular points, with derivative the quadratic term. Indeed,
+at displacement $v$ sandwich each directional derivative between secants
+of length $\epsilon|v|$; the errors after subtracting the linearized
+gradient are $O(\epsilon|v|)+o_\epsilon(|v|)$. Let $\epsilon\downarrow0$
+after $|v|\to0$. By flux invariance we can require these properties at
+all three vertices up to a null set.
+
+Parametrize by the first two vertices $x_1,x_2$. Their joint measure
+is absolutely continuous in graph coordinates: radial projection of the
+second point from the first has Jacobian
+$|\omega\cdot\nu_2|/|x_2-x_1|^{d-1}$. The third vertex is differentiable
+relative to these pairs. Reflect at the second normal and intersect the
+next graph transversely. For this intersection the first-order expansion
+at the third point suffices. Substitution of the perturbed line in that
+expansion gives a nonzero coefficient of the flight-time increment, first
+bounding the increment by the input variation and then giving its
+differential.
+
+Write $m=d-1$ and let $H$ be the $3m\times3m$ Hessian of the sum of
+the three side lengths in orthonormal tangent charts. At a density pair
+of triangular orbits one has $\rank H\le m$. Indeed the perimeter
+gradient vanishes by reflection. Its differential along the triples
+therefore annihilates the $2m$-dimensional graph of the differential
+just found. A full-density set supplies sequences in every tangent
+direction, so the relative expansions suffice. The regular local graph
+coordinate changes used here are locally bi-Lipschitz.
+
+Let $a,b,c$ be the side lengths opposite the successive vertices and
+$p=a+b+c$. The triangle is noncollinear and its plane contains all three
+normals. Write $u_i$ for the absolute normal component of either incident
+unit chord at vertex $i$, and $t_i$ for the unit tangent along the
+projection of the direction of travel. For the connecting unit chord $w$,
+the mixed block $H_{ij}$ is the restriction of
+$-(I-w\otimes w)/|x_i-x_j|$ to the two tangent planes. In the splitting
+into $t_i$ and the common orthogonal complement of the triangle plane,
+these blocks are diagonal. Their first entry is $u_i u_j/|x_i-x_j|$,
+since the projected tangents have opposite signed components perpendicular
+to the chord. The remaining entries are $-1/|x_i-x_j|$.
+
+Thus the mixed blocks are invertible, and the rank bound forces
+$H_{11}=H_{13}H_{23}^{-1}H_{21}$. In the first entry, with normal
+curvature $\kappa$ in direction $t_1$ positive for a sphere, this says
+\[
+ u_1^2(1/b+1/c)-2u_1\kappa=u_1^2a/(bc),\qquad p\kappa=2u_1^3 .
+\]
+For the second equality use $(b+c)^2-a^2=4bc\,u_1^2$ by the half-angle
+formula. Fix the first point and azimuth $t_1$. The remaining outgoing
+variable $u_1\in(0,1)$ has absolutely continuous measure. On the set
+under consideration the perimeter has zero relative first derivative in
+this variable by stationarity and the expansions of the subsequent
+impacts. But $\kappa$ is fixed and $2u_1^3$ has nonzero derivative.
+No point of this fiber belonging to the set can be nonisolated in it.
+Fubini proves nullity.
+\end{proof}
+
+Consequently, for almost every initial point and direction,
+\begin{equation}\label{eq:period}
+ \frac1{\tau(x,\omega)}\le\frac{C_T(x,\omega)}{4T}+\frac1T ,
+ \qquad 1/\infty=0 .
+\end{equation}
+Each whole period contributes at least four impacts, and endpoint times
+are immaterial almost everywhere. Every finite string of regular impacts
+strictly before $T$ persists under local convex convergence. Indeed the
+line intersections converge by transversality and the interior points of
+the chord, and all supporting normals converge at a regular limit point.
+Induct along the string. It follows that the limiting $C_T$ is bounded
+by the liminf of the approximating counts almost everywhere. We will use
+this lower semicontinuity, not continuity of the periods.
+
+\section{A sharp trace test on an interior patch}\label{sec:trace}
+
+Let $a$ be a real smooth cutoff with bounded derivatives, supported in a
+fixed bounded patch a positive distance from the boundary. The patch may
+be translated, and $a=a_h$ may vary. Put
+\[
+ F_h(a)=h^{d-1}\Tr\bigl(a(E-E_0)a\bigr).
+\]
+Only the support of $a$ must be interior.
+
+\begin{proposition}\label{prop:patch}
+For each fixed $T>0$, uniformly over smooth convex domains and cutoffs
+with the indicated common bounds,
+\begin{equation}\label{eq:patch}
+ |F_h(a)|\le\frac{\pi}{(2\pi)^d}\int a(x)^2
+       \left(\frac{C_T(x,\omega)}{4T}+\frac1T\right)\dd x\dd\omega+o(1).
+\end{equation}
+\end{proposition}
+
+If the estimate fails, translate the patches and take a locally converging
+subsequence of domains and a smoothly converging subsequence of cutoffs,
+with limit $a_*$. Compactness of distance functions and the common
+interior distance give a convex limit with interior for nonempty patches.
+The case $a_*=0$ follows also from the elementary frame bound below.
+By \eqref{eq:period}, lower semicontinuity of $C_T$ and Fatou's lemma it
+suffices to bound the limsup by the integral with $a_*$ and $1/\tau$ of
+the limiting table in place of the parenthesis. We prove this stronger
+sequential assertion.
+
+\subsection{A direction-dependent packet frame}
+Fix $b>0$ much smaller than the interior distance. For $p=r'\omega$ near
+the unit sphere put
+\[
+ \begin{aligned}
+ w_{p,y}(x)&=\ee^{\ii p\cdot x/h}a(x)\Phi_\omega(x-y),\\
+ \Phi_\omega(u)&=\beta_b(u\cdot\omega)\delta^{-(d-1)/2}
+       \gamma(\Pi_{\omega^\perp}u/\delta).
+ \end{aligned}
+\]
+Here $\beta_b$ is supported in $(-b/2,b/2)$ and $\gamma$ is radial and
+supported in the unit ball of the transverse plane. Both windows are real,
+smooth and of unit $L^2$ norm. Take $\delta=h^\kappa$ with $\kappa>0$
+sufficiently small depending only on $d$, and set $r'=1+h\rho$. Choose
+$0\le m\le1$ smooth, supported in $(1/2,2)$ and one near $1$.
+
+\begin{lemma}\label{lem:frame}
+For a finite $M_d$, with $\kappa M_d<1/2$ and $\kappa<1/4$,
+\begin{equation}\label{eq:frame}
+ \begin{aligned}
+ F_h(a)&=(2\pi)^{-d}\int m(r')(r')^{d-1}
+    \ip{(E-E_0)w_{p,y}}{w_{p,y}}\dd y\dd\omega\dd\rho\\
+ &\quad +O(h\delta^{-M_d})+O(h^2).
+ \end{aligned}
+\end{equation}
+On the shell the absolute value of the inner product is bounded by
+$C_j(1+|\rho|)^{-2j}$ for every fixed $j$, uniformly for
+$h/\delta^2\le1$, and the centers lie in a bounded set. In particular
+$|F_h(a)|\le C$ without any hypothesis on the limiting orbits.
+\end{lemma}
+
+\begin{proof}
+First use Plancherel for the exact frame of plane waves without $\Phi$
+or $m$. The trace prefactor after normalization is $(2\pi)^{-d}h^{-1}$
+in $\dd p$. Outside the shell where $m=1$, the expectation of either
+projector on $a\ee^{\ii p\cdot x/h}$ differs from
+$\ind_{\{|p|\le1\}}\norm a^2$ by at most
+\[
+ C_j\left(\frac{h(1+|p|)}{|1-|p|^2|}\right)^{2j} .
+\]
+Indeed apply $(h^2P^2-|p|^2)^j$, which acts by interior differentiation,
+and use the spectral theorem on the opposite side of the spectral step.
+For large $j$ integration gives the last error in \eqref{eq:frame},
+including the prefactor $h^{-1}$.
+
+The change in the shell frame kernel upon inserting the windows is given
+inside the momentum integral by the factor
+\[
+ \int\Phi_\omega(u)\Phi_\omega(u+x'-x)\dd u-1 .
+\]
+This factor and its momentum derivatives through order $d+4$ are bounded
+on the patch by $C\delta^{-M_d}|x-x'|^2$. The value and first spatial
+derivative vanish on the diagonal by normalization and integration by
+parts. Taylor expansion gives the claim, since radiality permits smooth
+differentiation in the direction variable and each derivative costs at
+most a fixed power of $\delta^{-1}$. Integration by parts in $p$ bounds
+the change of the unnormalized frame kernel by
+\[
+ C h^{-d}\delta^{-M_d}|x-x'|^2(1+|x-x'|/h)^{-d-4} .
+\]
+Both projector kernels are bounded by $Ch^{-d}$ by Cauchy--Schwarz and
+Dirichlet heat kernel domination at time $h^2$. Integrating the product
+and multiplying by $h^{d-1}$ gives $O(h\delta^{-M_d})$. Finally
+$\dd p=h(r')^{d-1}\dd\rho\dd\omega$. This proves \eqref{eq:frame}; a
+direction-dependent window does not give an exact frame automatically.
+
+After conjugation by the plane wave the residual
+$(h^2P^2-(r')^2)/h$ acts on the amplitude as
+$2r'\omega\cdot D_x-h\Delta$. Longitudinal derivatives have bounded
+norms and a pair of transverse derivatives costs $O(\delta^{-2})$.
+Powers of the residual are therefore bounded on the shell. The same
+spectral step argument gives the claimed tail, using the norm bound
+near $\rho=0$. In the spectral representation
+\[
+ |P-r'/h|\le\frac{|h^2P^2-(r')^2|}{hr'},
+\]
+so \eqref{eq:moments} holds for fixed $\rho$, and higher fixed moments
+are bounded polynomially in $1+|\rho|$. The estimates are homogeneous
+in the requisite cutoff seminorms, giving $F_h(a_h)\to0$ if $a_h\to0$
+smoothly.
+\end{proof}
+
+\subsection{Free spectral law and comparison up to return}
+For fixed $\rho,y,\omega$ the limiting initial measure of $w_{p,y}$ is
+supported on $y+s\omega$, $|s|<b/2$, at momentum $\omega$, with density
+$|a_*(y+s\omega)\beta_b(s)|^2\dd s$, by \eqref{eq:measure}. The spectral
+measure of $B_0$ on this packet converges weakly to
+\begin{equation}\label{eq:free}
+ \dd\nu^0_\rho(\sigma)=
+ \bigl|\widehat{a_*(y+\cdot\,\omega)\beta_b}(\sigma-\rho)\bigr|^2\dd\sigma,
+\end{equation}
+where the hat denotes the unitary one-dimensional Fourier transform.
+Conjugate by the plane wave and rescale transverse coordinates by
+$\delta$. In these variables the amplitudes converge in $L^2$ and the
+shifted frequency tends pointwise to $\rho$ plus the longitudinal Fourier
+variable, since $h/\delta^2\to0$. Plancherel gives \eqref{eq:free}.
+The time transform $\int\ee^{-\ii t\sigma}\dd\nu^0_\rho(\sigma)$ is zero
+for $|t|\ge b$ by the support of the longitudinal amplitude.
+
+At times shorter in absolute value than the distance from the support
+to the boundary, the free and domain packet correlations differ by
+$o(1)$. Replace $\ee^{-\ii tP}$ by $\cos(tP)-\ii hP\sin(tP)$ with norm
+error at most $h\norm{Bw_{p,y}}$. The associated wave has local initial
+data $w_{p,y},-\ii hP^2w_{p,y}$; finite propagation applies in both spaces.
+The carrier $\ee^{\ii t/h}$ is common to them.
+
+On any subsequence let $\nu_\rho$ be a weak limit of the domain spectral
+measures of $B$, tight by \eqref{eq:moments}. Its time transform agrees
+with that of \eqref{eq:free} for
+\begin{equation}\label{eq:comparison}
+                     |t|<\tau(y,\omega)-b .
+\end{equation}
+Indeed for $|t|>b$ use Proposition~\ref{prop:return}. For nonzero limiting
+amplitude the center is interior and almost every orbit is regular by
+Lemma~\ref{lem:count}. A period is at least twice the distance from the
+center to the boundary. If the period is infinite we may use any finite
+time interval.
+
+\subsection{The one-sided cost}
+We record the classical Beurling sign test (see also \cite{Vaaler})
+with its angular-frequency normalization.
+
+\begin{lemma}\label{lem:sign}
+For $H_-(s)=\ind_{\{s\le0\}}$ and $U>0$ there are bounded continuous
+functions $M_U^-\le H_-\le M_U^+$ such that
+\begin{equation}\label{eq:sign}
+ \int_\R |M_U^\pm-H_-|\dd s=\pi/U,\qquad
+ \supp\mathcal F\bigl((M_U^\pm)'\bigr)\subset[-U,U].
+\end{equation}
+The minorant also works for the open half-line. The derivatives have
+uniformly bounded $L^1$ norms. Two finite measures with finite first
+absolute moments and identical time transforms on a neighborhood of
+$[-U,U]$ give the same expectations of these tests.
+\end{lemma}
+
+\begin{proof}
+Write $x=Us/(2\pi)$ and take $M_U^\pm(s)=(1-H(x)\pm K(x))/2$, where
+\[
+ \begin{aligned}
+ K(x)&=\left(\frac{\sin\pi x}{\pi x}\right)^2,\\
+ H(x)&=\left(\frac{\sin\pi x}{\pi}\right)^2
+    \left(\sum_{n\in\mathbb Z}\frac{\sgn n}{(x-n)^2}+\frac2x\right).
+ \end{aligned}
+\]
+Use removable values and $\sgn 0=0$. For $x>0$ the partial fraction
+expansion of $\pi^2/\sin^2\pi x$ gives
+\[
+ 1-H(x)=K(x)+2\left(\frac{\sin\pi x}{\pi}\right)^2
+                  \left(\sum_{n\ge1}(x+n)^{-2}-\frac1x\right).
+\]
+The sum is between $1/(x+1)$ and $1/x$ by integral comparison, giving
+$|1-H|\le K$. Oddness, the values at zero and $\int K=1$ now give the
+pointwise bounds and the stated one-sided integrals. The series for $H$
+is a signed sum of translates of $K$ plus $2xK$. It is band limited by
+the elementary transform of $K$, with distributional convergence from
+$\sum_n K(x-n)=1$. Differentiating the positive-half-line remainder
+formula and using oddness gives integrable derivatives; scaling preserves
+their $L^1$ norms.
+
+For $M=M_U^\pm$ integrate the inversion formula for $M'$ from $0$ to $s$:
+\[
+ M(s)-M(0)=\frac1{2\pi}\int_{-U}^U
+     \mathcal F(M')(t)\frac{\ee^{\ii ts}-1}{\ii t}\dd t,
+ \qquad \mathcal Fg(t)=\int_\R\ee^{-\ii ts}g(s)\dd s .
+\]
+Finite first moments justify integration against the two measures and
+prove the last assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:patch}]
+Take $0<U<\tau-b$. Along any subsequence, upper and lower bounds on the
+limiting difference of the projector expectations are the respective
+expectations of $M_U^\pm-H_-$ against \eqref{eq:free}. Indeed pass to a
+weak limit, apply \eqref{eq:comparison} and Lemma~\ref{lem:sign} to the
+continuous tests, and use that the free limit has no atom at zero.
+This does not require continuity of the domain count at the threshold.
+
+Integrating \eqref{eq:free} in $\rho$ gives Lebesgue measure in $\sigma$
+times $\int|a_*(y+s\omega)\beta_b(s)|^2\dd s$. The integrable tail in
+Lemma~\ref{lem:frame} justifies both limsup and liminf inequalities by
+dominated Fatou; the scalar weight in \eqref{eq:frame} tends to one.
+Choose $U$ measurably in $(y,\omega)$ and increase it to $\tau-b$, by
+a limit also when $\tau=\infty$. Periods and impact counts are measurable
+by iteration of the measurable chord map. The lower bound on periods on
+the support permits domination, and we obtain
+\begin{equation}\label{eq:periodpatch}
+ \limsup_{h\to0}|F_h(a)|\le\frac{\pi}{(2\pi)^d}
+ \int\frac{|a_*(y+s\omega)\beta_b(s)|^2}{\tau(y,\omega)-b}
+       \dd s\dd y\dd\omega .
+\end{equation}
+Translate $y$ by $s\omega$ along the same chord; the period is unchanged.
+Since $\norm{\beta_b}_2=1$, letting $b\downarrow0$ gives the claimed
+sequential bound and hence \eqref{eq:patch}.
+\end{proof}
+
+\section{A quantitative estimate between the two scales}\label{sec:flat}
+
+\begin{proposition}\label{prop:flat}
+Suppose $a$ has fixed smooth bounds, is supported in a fixed ball and
+has distance at least $c_0>0$ from the boundary. Let $0<h\le\varepsilon
+\ll1$. Suppose that in a ball of radius $C_0/\varepsilon$ about the patch
+the domain lies above a convex graph of slope at most $\varepsilon$, or
+the entire ball is interior. Then for some $\alpha>0$,
+\begin{equation}\label{eq:flat}
+                         |F_h(a)|\le C\varepsilon^\alpha .
+\end{equation}
+The constants and exponent may depend on the fixed patch bounds and
+dimension. Only finitely many derivative bounds are required.
+\end{proposition}
+
+\begin{proof}
+Here we need estimates at positive $h$, not just the qualitative
+convergence in Section~\ref{sec:impact}. Use \eqref{eq:frame} with fixed
+$b<c_0/20$ and $\delta=h^\kappa$. Choose a large parameter $M\ge2$ with
+$M\le c/\varepsilon$, $hM\le1/4$ and $\delta\le c_0/(100M)$. Discard
+$|\rho|>M$ and the directions with tangential speed $|\omega_y|<1/M$,
+where the subscript denotes projection onto the reference plane, not the
+packet center. The tail bound and the area of the two caps give a total
+cost $O(1/M)$. In the interior case choose any reference plane.
+
+For every remaining packet $u=w_{p,y}$, the interior residual calculation
+of Lemma~\ref{lem:frame} bounds $\norm{B^j u}$ polynomially in $M$ for
+each fixed $j$. Write $CM^C$ for such bounds, allowing different finite
+exponents. We claim that for $|t|\le M$ and a fixed $\beta>0$,
+\begin{equation}\label{eq:quantreturn}
+ \left|\ip{\ee^{-\ii tB}u}{u}-\ip{\ee^{-\ii tB_0}u}{u}\right|
+                    \le CM^C\varepsilon^\beta .
+\end{equation}
+
+\smallskip\noindent\emph{Localization.}
+Use the finite-speed wave
+\[
+ v(t)=\ee^{\ii t/h}\bigl(\cos(tP)-\ii p_0(hP)\sin(tP)\bigr)u,
+ \qquad p_0(s)=s(3-s^2)/2 .
+\]
+Before multiplication by the carrier its initial data are local, since
+$Pp_0(hP)$ is a polynomial in $P^2$. It is supported in the enlarged
+patch of radius $M+O(1)$, within the chart for sufficiently small $c$.
+It satisfies \eqref{eq:quasi} with polynomial constants, and
+\[
+ \norm{v(t)-\ee^{-\ii tB}u}\le CM^Ch^2,\qquad
+ \norm{(\ii\partial_t-Q)v(t)}\le CM^Ch .
+\]
+Indeed $1-p_0(s)=(s-1)^2(s+2)/2$. Split into the two exponential
+branches by the spectral theorem. On the forward branch use
+$Q=B+hB^2/2$; on the other the factor $(hP-1)^2$ absorbs even the loss
+of $h^{-1}$ in the equation. These bounds also hold in full space.
+
+\smallskip\noindent\emph{A nearly conserved component of momentum.}
+Let $l$ be the unit tangent vector in the projected direction. Apply
+the translated integration by parts of \eqref{eq:transport} with shift
+$hl$ and constant spatial test. By \eqref{eq:shift} on the whole support
+the derivative of $\int\bar v\tau_l v$ has absolute value at most
+$CM^C(\sqrt\varepsilon+h)$, and the derivative of $\norm v^2$ is
+$O(M^Ch)$. Initially translation acts by $\ee^{\ii\omega\cdot l}$ up to
+$O(M^C(h+h/\delta))$ in norm. Hence
+\[
+ \norm{(\tau_l-\ee^{\ii\omega\cdot l})v(t)}^2\le CM^C\varepsilon^{1/2} .
+\]
+As in Section~\ref{sec:impact}, the scaled $H_h^{-1}$ residual of the
+zero extension is at most $CM^C\sqrt h$. On scaled momenta $|\xi|>2$
+this bounds the squared first-derivative tail by $CM^Ch$. For $|\xi|\le2$
+one has
+\[
+ |\xi\cdot l-\omega\cdot l|\le C|\ee^{\ii\xi\cdot l}-\ee^{\ii\omega\cdot l}|,
+ \qquad\text{whence}\qquad
+ \norm{(hD_x\cdot l-\omega\cdot l)v(t)}\le CM^C\varepsilon^{1/4} .
+\]
+
+\smallskip\noindent\emph{Separation.}
+The initial half-width of the packet in the $l$ projection is at most
+$b|\omega_y|/2+\delta$. Transport a smooth cutoff, one on that interval
+and zero beyond distance $c_0|\omega_y|/8$ from its center, at velocity
+$\omega\cdot l=|\omega_y|$. Its fixed-order derivatives cost only powers
+of $M$. The time derivative of its expectation is bounded by
+$CM^C\varepsilon^{1/4}$ by the last momentum estimate and the commutator
+with $Q$: the time derivative of the cutoff cancels the transport at
+speed $\omega\cdot l$, and multiplication gives no boundary term. For
+$|t|\ge c_0/2$ the translated support is disjoint from the initial
+interval. Conservation up to this error and Cauchy--Schwarz give
+correlation $O(M^C\varepsilon^{1/8})$. This works in both spaces and
+both time directions. At shorter times use finite propagation directly.
+The wave replacement errors now give \eqref{eq:quantreturn}.
+
+\smallskip\noindent\emph{Comparison at the spectral step.}
+Apply \eqref{eq:sign} with $U=M$. The domain and free expectations of
+each continuous test differ by at most $CM^C\varepsilon^{\beta/2}$.
+Indeed their measures have equal mass. In the integrated inversion formula
+of Lemma~\ref{lem:sign}, bound the difference of time transforms by the
+minimum of \eqref{eq:quantreturn} and $CM^C|t|$ from the first moments.
+Their geometric mean suffices to integrate against $\dd t/|t|$, since
+the scaled derivative has uniformly bounded $L^1$ norm.
+
+For the free measure the cost of $|M_M^\pm-H_-|$ integrated over
+$-M\le\rho\le M$ is $O(1/M)+O(M^Ch^c)$ for a fixed $c>0$. To see the
+uniformity in window width, use ordinary unitary Fourier variables
+$\zeta$ of $a\Phi_\omega(\cdot-y)$. The spectral variable is
+\[
+ \sigma=\frac{|(1+h\rho)\omega+h\zeta|-1}{h} .
+\]
+For $|h\zeta|\le1/4$ and $hM\le1/4$ its $\rho$ derivative is bounded
+below by a positive constant. Apply \eqref{eq:sign}, integrating in
+$\rho$ first, and then Plancherel. The remaining squared Fourier norm is
+$O((h/\delta)^2)$ by differentiation and the tests are uniformly bounded.
+The scalar weights in \eqref{eq:frame} are bounded and nonnegative.
+After the bounded center and angular integrations, including the frame
+errors, we obtain for some $c'>0$
+\[
+ |F_h(a)|\le C/M+CM^C\varepsilon^{c'} .
+\]
+Take $M=\varepsilon^{-\sigma_0}$ with $\sigma_0>0$ small enough to
+satisfy the earlier constraints and leave a positive power of
+$\varepsilon$ in both terms. This proves \eqref{eq:flat}.
+\end{proof}
+
+\section{The collar and the boundary coefficient}\label{sec:collar}
+
+Return to smooth convex bodies of inradius one. For a bounded weight
+$w$ on $K$ set
+\[
+ \mathcal D_h(w)=h^{d-1}\int_K w(x)\bigl(E(x,x)-h^{-d}L_d\bigr)\dd x .
+\]
+Thus $\mathcal D_h(a^2)=F_h(a)$ for an interior cutoff. All errors below
+are uniform in the body; we keep the factor $S$ explicit.
+
+\subsection{Tangent balls and the normal parametrization}
+\begin{lemma}\label{lem:good}
+For $0<t<1$ call $q\in\partial K$ good if it admits an interior tangent
+ball of radius $t$. The complement has area at most $CtS$. The volume
+of points at depth less than $l$ with bad nearest boundary point is at
+most $CltS$. The full layer has volume at most $lS$ and $V\le S$.
+At a good point the boundary is a graph of slope $O(R/t)$ on a ball
+of radius comparable to $R$ whenever $R\ll t$.
+\end{lemma}
+
+\begin{proof}
+Let $K_t$ be the inner parallel body at distance $t$. Homothety about an
+incenter and monotonicity of surface area for convex sets (by the
+projection formula) give
+\[
+ (1-t)^{d-1}S\le |\partial K_t|\le S .
+\]
+The good points map onto $\partial K_t$ under $q\mapsto q-t\nu(q)$:
+each center at depth $t$ has a point of contact. At good points the
+principal curvatures satisfy $0\le\kappa_j\le1/t$ by comparison with the
+ball. Thus the area Jacobian is at most one. The area formula gives the
+asserted bound on the bad part.
+
+For good $q$ the point $x=q-s\nu(q)$, $0<s<t$, has unique foot $q$ and
+Jacobian
+\[
+ (1-s/t)^{d-1}\le\prod_{j=1}^{d-1}(1-s\kappa_j)\le1 .
+\]
+For any $q$ up to the cut distance the Jacobian is at most one by the
+same comparison at radius $s$. Points with multiple feet form a null
+set by almost everywhere differentiability of the distance function.
+The graph of the endpoints of the normal intervals also contributes no
+volume by the area formula. Integration proves both volume assertions,
+including $V\le S$ since the maximal depth is one.
+
+For any supporting unit normal $n$ at $q'$ near a good $q$, the ball
+and the supporting plane at $q$ give
+\[
+ t(1-n\cdot\nu(q))\le(q'-q)\cdot n\le |q'-q|\,|n-\nu(q)| .
+\]
+Hence $|n-\nu(q)|\le2|q'-q|/t$. The ball ensures coverage of the
+projected disk, giving the claimed graph on a slightly smaller ball.
+\end{proof}
+
+\subsection{A smooth splitting}
+Let $H_l$ be the convolution of the indicator of depth $>2l$ with a
+nonnegative smooth radial probability kernel of radius $l/4$, obtained
+by scaling a fixed kernel. Put $W_l=\sin^2(\pi H_l/2)$. This is zero at
+depth $\le7l/4$, one at depth $\ge9l/4$, with derivatives bounded by
+$C_j l^{-j}$. Fix $A\gg1$ and small $\eta>0$. Starting at $l=Ah$, double
+until $l_*\in[\eta,2\eta)$. The weights
+\[
+ 1-W_{Ah},\qquad W_l-W_{2l}\quad(Ah\le l<l_*),\qquad W_{l_*}
+\]
+sum to one. The intermediate and deep weights have smooth square roots
+with the same derivative scaling: the two transitions are disjoint, and
+the roots there are a sine or cosine.
+
+In each intermediate layer multiply the weight by a partition of unity
+of smooth squares on a grid of spacing comparable to $l$, supported in
+balls of radius $l/10$ with bounded overlap. One obtains such a partition
+by dividing translates of a fixed bump by the square root of the sum of
+their squares. All contributing balls have depths between $l$ and $6l$,
+so their number is at most $CS l^{1-d}$ by Lemma~\ref{lem:good}.
+
+\subsection{Intermediate layers}
+Put $t=\sqrt l$. At most $CS l^{1-d}t$ of the balls contain no point
+with good foot, by the bad-foot volume estimate, bounded overlap and the
+volume of one ball. On rescaling a patch by $l$ its contribution to
+$\mathcal D_h$ is $l^{d-1}F_{h/l}$ of the rescaled cutoff. On the bad
+balls use the elementary bound of Lemma~\ref{lem:frame}. On every other
+ball apply Proposition~\ref{prop:flat} with
+\[
+ \varepsilon=C_1(l^{1/4}+h/l) .
+\]
+Indeed a ball of physical radius $O(l/\varepsilon)$ about the patch is
+in a tangent chart of radius $o(t)$ about the good foot, and the slope
+is $O(l/(\varepsilon t))\le\varepsilon$ for large fixed $C_1$. Take
+$\eta$ sufficiently small and $A$ sufficiently large. The absolute sum
+per layer is bounded by $CS(l^{1/2}+l^{\alpha/4}+(h/l)^\alpha)$. The
+two geometric series, summed from opposite ends, yield for some $c>0$
+\begin{equation}\label{eq:layers}
+ \sum_{Ah\le l<l_*}|\mathcal D_h(W_l-W_{2l})|
+                    \le CS(\eta^c+A^{-c}) .
+\end{equation}
+In particular the estimate carries no factor counting the scales.
+
+\subsection{The microscopic layer}
+Evaluate $\mathcal D_h(1-W_{Ah})$ in normal coordinates for fixed $A$,
+now taking $t=\sqrt h$. The bad feet contribute $o(S)$ by heat kernel
+domination and Lemma~\ref{lem:good}. On the good part the Jacobian tends
+uniformly to one. After scaling space by $h^{-1}$ about a good foot,
+the domain lies between the interior tangent ball of radius $t/h$ and
+the tangent half-space. At depth $hu$ for fixed $u>0$, $1-W_{Ah}$ tends
+to the corresponding half-space weight $w_A(u)$, uniformly over good
+feet. Indeed the same inclusions hold for the respective inner parallel
+sets, to which the convolution is applied.
+
+We justify the corresponding assertion for the scaled spectral density,
+since pointwise domain monotonicity of spectral projectors is not being
+used. The positive point spectral measures in the rescaled variables have
+Laplace transforms equal to the diagonal heat kernels. Heat kernel
+monotonicity bounds these between the half-space kernel and the kernels
+on the tangent balls, which exhaust the half-space. Convergence on the
+balls follows, for example, from the killed Brownian bridge formula:
+each continuous path staying inside the half-space on the compact time
+interval has image in some ball of the exhaustion. Multiply the measures
+by $\ee^{-\lambda}$ and use polynomial approximation in
+$\ee^{-\lambda}\in[0,1]$. The resulting finite measures converge weakly
+in this variable by the Laplace transform convergence at positive
+integers. Removing the weight on bounded energy intervals gives
+convergence of the masses on $[0,1]$ in \emph{energy}, since the limiting
+measure has no atom at one by the reflection formula. This works for
+every sequence of good feet, hence uniformly for fixed $u$.
+
+The free heat kernel bound supplies domination. By reflection the
+half-space spectral density differs from the free one by the negative
+image term. Consequently
+\begin{equation}\label{eq:micro}
+ \frac{\mathcal D_h(1-W_{Ah})}{S}
+ =-\int_0^\infty w_A(u)(2\pi)^{-d}
+        \int_{|p|\le1}\cos(2up_d)\dd p\dd u+o(1) .
+\end{equation}
+Here $w_A(u)=w_1(u/A)$ is one near zero and vanishes beyond $9A/4$.
+Its even extension is smooth. Fourier inversion for that extension shows
+that the one-sided $u$ integral of the cosine with this cutoff tends,
+as an approximate delta in $p_d$, to $(\pi/2)\delta_0$. The momentum
+section volume is continuous at zero with value $\omega_{d-1}$. Thus
+the integral including the minus sign tends as $A\to\infty$ to
+$-(2\pi)^{-d}(\pi/2)\omega_{d-1}=-L_{d-1}/4$.
+
+\section{Proof of Theorem A}\label{sec:assembly}
+
+\subsection{The uniform estimate}
+On $W_{l_*}$ take a partition into smooth squares as before at scale
+$l_*$. There are $O_\eta(S)$ patches since $V\le S$. For fixed $T,\eta$
+apply \eqref{eq:patch} and sum. By \eqref{eq:collision}, $0\le W_{l_*}\le1$
+and $V\le S$,
+\[
+ \frac{|\mathcal D_h(W_{l_*})|}{S}
+ \le\frac{\pi}{(2\pi)^d}\left(\frac{\omega_{d-1}}4
+                 +\frac{|\sphere|}{T}\right)+o(1) .
+\]
+The accumulated error is still $o(1)$ after division by $S$, by the
+uniformity of Proposition~\ref{prop:patch}. Combine this with
+\eqref{eq:layers} and \eqref{eq:micro}, first letting $h\to0$ and then
+$T,A\to\infty$ and $\eta\downarrow0$. The first summand on the right
+is exactly $L_{d-1}/8$. Since
+\[
+ \mathcal D_h(1)=h^{d-1}\bigl(N(1/h)-L_dVh^{-d}\bigr),
+\]
+this proves \eqref{eq:A} for smooth bodies of inradius one. Dilation
+removes the normalization.
+
+For an arbitrary convex body, take inner and outer smooth convex
+approximants as close in Hausdorff distance as desired. For instance,
+place an incenter at zero, average the support function against smooth
+approximate identities on the rotation group and add the support
+function of a small ball. This preserves convexity and makes the
+spherical Hessian plus the support function times the metric positive
+definite, giving smooth strictly convex approximants. Since the original
+support function is at least $r$, small dilations on either side give
+the desired inclusions. More generally, support functions within $\delta$
+of that of $K$ give a sandwich between $(1-\delta/r)K$ and
+$(1+\delta/r)K$ for $\delta<r$. Volume, area and inradius thus converge
+by monotonicity. Apply the uniform upper estimate to the outer body and
+the lower estimate to the inner body, choosing the errors arbitrarily
+small at each fixed frequency. Dirichlet monotonicity suffices even at
+an eigenvalue of the inclusive count.
+
+\subsection{Sequences with an aperiodic limit}
+If the inradius-one bodies converge to a bounded body with a null set of
+periodic rays, the right side of \eqref{eq:periodpatch} vanishes on every
+deep patch. There are boundedly many patches for fixed $\eta$; one can
+pass to smoothly convergent cutoffs on any subsequence, using their
+common bounds and bounded supports. Thus the entire deep contribution is
+$o(S)$, while the layer argument is unchanged. For nonsmooth sequences
+choose the smooth inner and outer approximants with volume errors $o(h)$
+and the same limit. Renormalizing their inradii changes the frequency by
+a factor tending to one. This proves the full second assertion without
+a rate of convergence of the original bodies.
+
+For a polytope unfold a finite word of facet reflections. If the unfolded
+isometry is $x\mapsto Ux+v$, periodicity requires $U\omega=\omega$ and
+$(U-I)x+v$ to be a positive multiple of $\omega$. For $U\ne I$ the
+velocity lies in a proper subspace. A nonzero pure translation requires
+the velocity to be parallel to $v$, and the identity is impossible at
+positive flight length. The countable union over words is null, proving
+the stated example.\hfill$\square$
+
+\section{Long bodies in dimension three}\label{sec:long}
+
+Scale to frequency one. Fix $R\ge1$. We first give an effective estimate
+for $r\le R$ and $D$ sufficiently large in terms of $R$ alone. It does
+not use Theorem~A.
+
+\subsection{Axial slabs}
+Place a diameter on $[0,D]$ in the axial coordinate, at transverse
+coordinate zero. With $2L\le D/2$, take $\lfloor D/L\rfloor$ equal
+slabs of length $l\in[L,2L]$. Let $E_j$ be the planar projection of
+the part in the $j$th open slab and $E'$ the projection of all of $K$.
+Then
+\begin{equation}\label{eq:slabs}
+ l\sum_j |E_j|\le V+2l|E'|,\qquad |E'|\le 8V/D .
+\end{equation}
+Each axial fiber is an interval, so its excess coverage is at most two
+slab lengths. Each transverse point of $E'/2$ has an axial interval of
+length at least $D/2$ by taking midpoints with the diameter, proving the
+second inequality.
+
+More precisely, if the slab begins at $z_j$, then
+\[
+ \frac{E_j}{2}\times\left(\frac{z_j+l}{2},\frac{z_j+D}{2}\right)\subset K .
+\]
+The same axial interval works for every transverse point: take the
+intersection of the midpoint intervals as the original height ranges
+over the slab. A convex combination of an interior point and a closure
+point with positive interior weight is interior. Since $(D-l)/2\ge D/4$,
+for $D>8R$ the inradius of every $E_j$ is at most $2R$; otherwise the
+displayed product would contain a ball of radius greater than $R$.
+
+\begin{lemma}[An inradius bound]\label{lem:hardy}
+For a convex domain $F$ of inradius $r'$ in any dimension,
+$\lambda_1(F)\ge1/(4(r')^2)$.
+\end{lemma}
+
+\begin{proof}
+The distance $s$ to the boundary is concave, being the infimum of the
+distances to the supporting hyperplanes, and $|\nabla s|=1$ almost
+everywhere. For compactly supported smooth $u$ expand
+\[
+ 0\le\int_F\left|\nabla u-\frac{u\nabla s}{2s}\right|^2
+ =\int_F|\nabla u|^2-\frac14\int_F\frac{|u|^2}{s^2}
+   +\frac12\int_F\frac{|u|^2}{s}\,\Delta s .
+\]
+The last term is nonpositive in the distributional sense (or regularize
+$s$ on the support first). Use $s\le r'$ and form density.
+\end{proof}
+
+\subsection{The planar input and the missing rows}
+For each planar projection $E_j$ the count at energy $q$ vanishes for
+$q<a_R=1/(16R^2)$ by Lemma~\ref{lem:hardy}. At $q\ge0$ we need only
+\[
+ N_{E_j}(\sqrt q)\le |E_j|q/(4\pi).
+\]
+Quanyu Tang and Zuoqin Wang \cite{TW} prove the stronger strict
+Dirichlet Pólya inequality for bounded simply connected planar domains.
+For the convex sets needed here the ordinary inequality also follows
+from the self-contained proof in Sections~2--3 of our companion
+preprint \cite{WP}: apply the smooth result to smooth strictly convex
+outer approximants and pass to the limit in their areas by Dirichlet
+monotonicity. No quantitative planar perimeter improvement is required.
+
+Extend Dirichlet functions on $K$ by zero and restrict to the prisms
+$E_j\times(0,l)$ after axial translation. Impose Dirichlet conditions on
+the sides and Neumann conditions on the end faces. This is an isometric
+form inclusion into the direct sum: check it on compactly supported
+smooth functions and pass to the form closure. By the min--max principle,
+separation of variables and the two planar bounds, with
+$b_R=\sqrt{1-a_R}$,
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+ N(1)&\le\sum_j\frac{|E_j|}{4\pi}
+           \sum_{0\le n\pi/l\le b_R}(1-(n\pi/l)^2)\\
+ &\le\sum_j\frac{l|E_j|}{4\pi^2}
+           \left(\frac23-g_R+\frac{\pi}{l}\right),\qquad
+ g_R=\int_{b_R}^1(1-p^2)\dd p>0 .
+ \end{aligned}
+\end{equation}
+The Neumann row $n=0$ is included; the second line uses the rectangle
+bound for a decreasing function. Take
+\[
+ L\ge 4\pi/g_R,\qquad D>\max(8R,4L,128L/g_R) .
+\]
+By \eqref{eq:slabs}, $2l|E'|\le(g_R/4)V$. Since
+$(1+g_R/4)(2/3-3g_R/4)\le2/3-g_R/2$, \eqref{eq:rows} gives
+\begin{equation}\label{eq:long}
+                 N(1)\le L_3 V-\frac{g_R}{8\pi^2}V .
+\end{equation}
+When $N(1)>0$, Lemma~\ref{lem:hardy} gives $r\ge1/2$. In any dimension,
+the divergence theorem centered at an incenter $x_0$ gives
+\[
+ dV=\int_{\partial K}(x-x_0)\cdot\nu\dd S\ge rS .
+\]
+Hence \eqref{eq:long} saves at least $g_RS/(48\pi^2)$ for a nonempty
+count. This proves the independent effective estimate at every prescribed
+$R$ with the diameter threshold displayed above.
+
+\begin{proof}[Proof of Theorem~B]
+Fix $R$ large enough that \eqref{eq:A} saves at least $L_2 S/24$ at
+frequency one for $r>R$. Choose $D_0$ strictly above the preceding
+threshold and take $c=\min(L_2/24,g_R/(48\pi^2))$. Together with
+\eqref{eq:long} this proves \eqref{eq:B} by dilation, the positive part
+covering the empty count. At a nonempty count $kr\ge1/2$, so
+$D/r\ge2D_0$ suffices at every frequency. Finally, inclusion in a cube
+of side $D$ and separation give $N(k)\le(1+kD/\pi)^3$. Choose any integer
+$K_0>(1+D_0/\pi)^3$. Then $j\ge K_0$ forces $\sqrt{\lambda_j(K)}D\ge D_0$,
+and \eqref{eq:B} at this frequency gives the strict index inequality.
+\end{proof}
+
+\section{All-frequency classes and a transverse criterion}\label{sec:classes}
+
+\subsection{Two long directions}
+Let $b_2(K)$ be the supremal radius of a two-dimensional Euclidean disk
+contained in $K$, in any affine plane.
+
+\begin{theorem}[Theorem C]\label{thm:C}
+For each fixed $d\ge3$ there are $B_d,c_d>0$ such that
+\begin{equation}\label{eq:two}
+ kb_2(K)\ge B_d\qquad\Longrightarrow\qquad
+ N(k)\le (L_dVk^d-c_dSk^{d-1})_+ .
+\end{equation}
+In particular $b_2(K)/r\ge2B_d$ suffices for strict Dirichlet Pólya at
+all frequencies. No planar Pólya inequality is used.
+\end{theorem}
+
+We work at frequency one. By \eqref{eq:A} it remains to treat $r\le R$
+for fixed sufficiently large $R$. The two long coordinates lead to an
+order-one Riesz sum in the remaining $m=d-2$ variables.
+
+\begin{lemma}\label{lem:riesz}
+For convex $m$-dimensional domains $F$ of inradius at most $2R$, there
+is an $\epsilon=\epsilon(m,R)>0$ such that
+\begin{equation}\label{eq:riesz}
+ \sum_j(1-\lambda_j(F))_+\le (1-\epsilon)|F|(2\pi)^{-m}
+                        \int_{\R^m}(1-|p|^2)_+\dd p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, $F$ lies in a slab of width $W=2(m+1)R$. At an incenter the
+convex hull of the contact normals contains zero. Otherwise a separating
+direction would strictly improve the radius on moving the center, by
+compactness of the support directions. With the center at zero and
+inradius $r'$, take a convex representation $\sum_i\alpha_i n_i=0$
+using at most $m+1$ contact normals. For the largest weight $\alpha_1$,
+the inequalities $x\cdot n_i\le r'$ imply
+\[
+ -\frac{1-\alpha_1}{\alpha_1}r'\le x\cdot n_1\le r' .
+\]
+Thus the width is at most $r'/\alpha_1\le W$.
+
+Every $L^2$ function supported in this slab has at least a fraction
+$\epsilon_0(W)>0$ of its squared Fourier norm outside $|p|\le2$.
+In one dimension the Fourier map from an interval of length $W$ to
+frequencies in $[-2,2]$ is compact by its square-integrable kernel.
+Its norm is strictly below one: equality would be attained, whereas a
+nonzero function and its Fourier transform cannot both have compact
+support, by analyticity. Apply the one-dimensional estimate on lines
+and use Plancherel in the other variables.
+
+For any normalized Dirichlet eigenfunction $u_j$ of energy below one,
+extended by zero, Plancherel gives
+\[
+ 1-\lambda_j(F)=\int_{\R^m}(1-|p|^2)|\widehat u_j(p)|^2\dd p .
+\]
+The integral outside the unit ball is at most $-3\epsilon_0$ by the
+preceding bound. Inside, Bessel's inequality gives
+$\sum_j|\widehat u_j(p)|^2\le |F|(2\pi)^{-m}$. The number of terms
+with energy below one is at least the Riesz sum itself. Moving the
+resulting loss to the left proves \eqref{eq:riesz} with
+$1-\epsilon=(1+3\epsilon_0)^{-1}$. We shall also use
+$N_F(1)\le C_m|F|$, by heat kernel domination.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C]
+Place a disk of radius $B$ centered at the origin in the first coordinate
+plane. Divide that plane into squares of side $l\gg1$, with $B\gg l+R$.
+For each contributing open square $Q_j$ let $F_j$ be the transverse
+projection of the part of $K$ above it. Its inradius is at most $2R$.
+Indeed the midpoints of that part with the disk contain the product of
+$F_j/2$ with the planar disk centered at half the square center of radius
+$(B-\sqrt2\,l)/2>R$. This is a common disk for every point of $F_j/2$,
+since a point in $Q_j$ is at most $\sqrt2\,l$ from the square center.
+A larger transverse inradius would contradict $r\le R$.
+
+The union of the prisms $Q_j\times F_j$ lies in the sum of $K$ and
+the planar disk of radius $\sqrt2\,l$, since only the planar coordinate
+need be changed within a square. This sum is contained by convexity in
+$(1+\sqrt2\,l/B)K$. Consequently
+\[
+ l^2\sum_j|F_j|\le(1+\sqrt2\,l/B)^d V .
+\]
+Use the form inclusion of Section~\ref{sec:long}, imposing Neumann
+conditions in the square coordinates. For $0\le q\le1$ the square's
+Neumann count at energy $q$ is at most
+$l^2q/(4\pi)+C(l+1)$: the unit lattice squares based at the counted
+nonnegative lattice points lie in the quadrant disk of radius
+$l\sqrt q/\pi+\sqrt2$. By separation and Lemma~\ref{lem:riesz} the
+bound per prism is therefore
+\[
+ \begin{aligned}
+ &\frac{l^2}{4\pi}\sum_i(1-\lambda_i(F_j))_++C(l+1)N_{F_j}(1)\\
+ &\hspace{30mm}\le l^2|F_j|\bigl((1-\epsilon)L_d+C_m/l\bigr).
+ \end{aligned}
+\]
+Here $(4\pi)^{-1}(2\pi)^{-m}\int(1-|p|^2)_+\dd p=L_d$ by integrating
+out two momentum coordinates. Choose $l$ large, then $B$ large so that
+at least half the relative gap survives summation. Choose $B_d$ strictly
+larger than this required radius, to allow for a supremum in $b_2$.
+For a nonempty count $dV\ge rS\ge S/2$, so the volume gap gives a
+surface gap. Combine with the large-inradius case and scale back to get
+\eqref{eq:two}. Finally a nonempty count forces $kr\ge1/2$ by
+Lemma~\ref{lem:hardy}, giving the all-frequency assertion.
+\end{proof}
+
+\subsection{One long direction}
+\begin{theorem}[Transverse criterion]\label{thm:criterion}
+For a fixed $d\ge3$ the following statements are equivalent.
+\begin{enumerate}
+\item There are $c,D_0>0$ such that
+$N(k)\le(L_dVk^d-cSk^{d-1})_+$ for every convex body in $\R^d$ and
+every $k$ with $kD\ge D_0$.
+\item Every bounded open convex body $F\subset\R^{d-1}$ satisfies
+\begin{equation}\label{eq:criterion}
+ \frac1\pi\sum_j(1-\lambda_j(F))_+^{1/2}<L_d|F| .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity take $F\times(0,l)$ at frequency one. Separation gives
+\[
+ \lim_{l\to\infty}\frac{N_{F\times(0,l)}(1)}l
+   =\frac1\pi\sum_j(1-\lambda_j(F))_+^{1/2} .
+\]
+Indeed each positive transverse allowance contributes the integer part
+of $l(1-\lambda_j(F))^{1/2}/\pi$. A positive Riesz sum makes the count
+nonempty eventually, so the positive part in the hypothesis can be
+removed. Divide by $l$ and pass to the limit: the surface saving tends
+to $c|\partial F|$ since the surface area is $l|\partial F|+2|F|$.
+If the Riesz sum is zero, strictness is immediate.
+
+Conversely, at frequency one, \eqref{eq:two} allows us to suppose
+$b_2(K)\le B_d$. A point at distance $a$ from a diameter line makes a
+triangle with the diameter of area $aD/2$ and perimeter at most $3D$,
+so its inradius is at least $a/3$ when $a>0$. Approximate closure
+triangles from inside by homotheties about an interior point. Thus
+$a\le3B_d$, and every transverse projection in the slab construction of
+Section~\ref{sec:long} lies in a fixed $(d-1)$-ball of radius $3B_d$.
+
+On this class \eqref{eq:criterion} has a uniform relative gap. The sum
+vanishes for inradius below $1/2$; otherwise the closures form a compact
+class under Hausdorff convergence, with interior in each limit. Volume
+and each eigenvalue are continuous by the homothetic sandwich of
+Section~\ref{sec:assembly} and domain monotonicity. Only boundedly many
+terms can enter, by comparison with the enclosing ball. The ratio to
+$L_d|F|$ therefore attains a maximum strictly below one on the latter
+class. Denote the uniform gap by $\epsilon'>0$.
+
+By Neumann bracketing at the slab ends the bound per slab is now
+\[
+ \frac l\pi\sum_i(1-\lambda_i(E_j))_+^{1/2}+N_{E_j}(1)
+ \le l|E_j|\bigl((1-\epsilon')L_d+C_d/l\bigr) .
+\]
+The term $N_{E_j}(1)$ includes the zero axial row and is bounded by heat
+kernel domination. The midpoint argument of \eqref{eq:slabs} gives the
+same inequalities with $2^d$ in place of $8$. Choose $L$ sufficiently
+large for $l\in[L,2L]$, then $D$ large to absorb the relative excess
+$2l|E'|/V\le2^{d+1}l/D$. A fixed relative gap remains, and $dV\ge S/2$
+at a nonempty count converts it into the required saving. Scaling gives
+the first assertion.
+\end{proof}
+
+For $d=3$ one can also obtain \eqref{eq:criterion} immediately from the
+ordinary planar inequality \cite{TW,WP}. Indeed the left side equals
+\[
+ \frac1\pi\int_0^1 N_F\bigl(\sqrt{1-p^2}\bigr)\dd p
+ <\frac{|F|}{4\pi^2}\int_0^1(1-p^2)\dd p=L_3|F|,
+\]
+since an interval next to $p=1$ lies below the first eigenvalue. For
+larger $d$ the criterion itself does not prove \eqref{eq:criterion}.
+
+\subsection{Openness and right prisms}
+\begin{proposition}\label{prop:open}
+In every fixed $d\ge2$, strict Dirichlet Pólya at all positive
+frequencies is open among convex bodies with interior, in the Hausdorff
+distance of their closures. In particular it holds for all sufficiently
+nearly round convex bodies, including nearly round triaxial ellipsoids
+and polyhedra.
+\end{proposition}
+
+\begin{proof}
+Near a fixed strict example the inradius is bounded below, so
+\eqref{eq:A} gives strictness above a common frequency cutoff. Only
+finitely many indices can occur below it, by a common enclosing cube.
+For each of those indices the strict inequality
+$L_dV\lambda_j^{d/2}>j$ persists by the homothetic sandwich. For the
+last assertion apply the ball theorem of Filonov, Levitin, Polterovich
+and Sher \cite[Theorem~1.2]{FLPS}, then use similarity invariance.
+\end{proof}
+
+\begin{proposition}\label{prop:prisms}
+There exists an absolute $\delta>0$ such that if $P$ is any right
+convex prism in $\R^3$, $x_0\in P$ and
+\[
+ P\subseteq K\subseteq x_0+(1+\delta)(P-x_0),
+\]
+then the convex body $K$ satisfies strict Dirichlet Pólya at every
+positive frequency.
+\end{proposition}
+
+\begin{proof}
+Every such prism is strict by the ordinary planar inequality
+\cite{TW,WP} and separation. For $P=F\times(0,l)$ the axial Dirichlet
+indices start at one and
+\[
+ N_P(k)\le\frac{|F|}{4\pi}\sum_{n\ge1}\bigl(k^2-(n\pi/l)^2\bigr)_+
+ <\frac{l|F|}{4\pi^2}\int_0^k(k^2-p^2)\dd p=L_3|P|k^3 .
+\]
+The positive-index rectangle sum for the decreasing profile is strictly
+below the integral when nonempty, and the zero sum is harmless.
+
+Suppose there are counterexamples with $\delta\downarrow0$. Normalize
+the prism diameters to one and translate the dilation centers to zero.
+The inradii of the prisms cannot tend to zero even along a subsequence:
+the sandwiched bodies would have inradii at most $(1+\delta)r(P)$ and
+diameters at least one, contradicting Theorem~B. By compactness of
+orientations, planar bases and heights, a subsequence of prisms converges
+to a right convex prism with interior. The sandwiched bodies converge
+to the same prism. This contradicts Proposition~\ref{prop:open}.
+\end{proof}
+
+\section{Scope and inputs}\label{sec:scope}
+
+Theorem~A concerns the unsmoothed counting function. The role of null
+periodic sets in the classical two-term law for smooth boundaries goes
+back to Ivrii \cite{Ivrii}. Our estimate instead bounds the contribution
+of returns by counting impacts; the period-three argument in
+Lemma~\ref{lem:triangle} uses the geometry of
+\cite{Rychlik,Vorobets,MZ} at twice differentiable points of convex
+graphs. The one-sided Fourier comparison is the classical Beurling
+construction, proved with the normalization needed here in
+Lemma~\ref{lem:sign}.
+
+Quanyu Tang and Zuoqin Wang \cite{TW} prove strict Dirichlet Pólya on
+bounded simply connected planar domains. Section~\ref{sec:long} needs
+only the ordinary planar convex counting inequality. Our companion
+preprint \cite[\S\S 2--3]{WP} also gives a self-contained proof of that
+input, with the passage from smooth strictly convex domains by outer
+approximation as explained in Section~\ref{sec:long}. The same ordinary
+bound suffices for the planar application of \eqref{eq:criterion} and
+for the prism calculation. Neither Theorem~A nor Theorem~C uses
+\cite{TW} or \cite{WP}. The ball result \cite{FLPS} is used only for
+the nearly round examples, not for openness itself.
+
+Frank and Larson \cite{FL1} treat two-term asymptotics for positive
+Riesz orders on Lipschitz domains. Their work on convex domains
+\cite[especially Theorem~1.8]{FL2} exhibits the lower-dimensional Riesz
+mechanism for collapsing bodies. We have included elementary projection
+arguments to avoid importing uniform asymptotics for collapsing bodies.
+The proof at order zero does not interchange limits in Riesz order and
+frequency.
+
+The estimates do not decide the sign throughout the range $kD<D_0$ with
+nonempty count and bounded eccentricity in dimension three. Compactness
+of that range does not determine the sign. In dimensions $d>3$,
+\eqref{eq:A} does not cover every degeneration at bounded scaled inradius.
+In particular we do not construct a higher-dimensional transport with
+an exact volume trace budget.
+
+\hyphenpenalty=10000
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{FLPS}
+\raggedright
+
+\bibitem[A]{Alex}
+A.~D. Alexandrov, \emph{Existence almost everywhere of the second
+differential of a convex function and some related properties of convex
+surfaces}, Uchen. Zap. Leningrad. Gos. Univ. \textbf{37} (1939),
+3--35 (Russian).
+
+\bibitem[FLPS]{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher,
+\emph{Pólya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\href{https://arxiv.org/abs/2203.07696}{\texttt{arXiv:2203.07696}}.
+
+\bibitem[FL1]{FL1}
+R.~L. Frank and S.~Larson,
+\emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on
+Lipschitz domains}, Invent. Math. \textbf{241} (2025), 999--1079.
+\href{https://arxiv.org/abs/2407.11808}{\texttt{arXiv:2407.11808}}.
+
+\bibitem[FL2]{FL2}
+R.~L. Frank and S.~Larson,
+\emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians
+on convex domains}, Comm. Pure Appl. Math. \textbf{79} (2026), 762--822.
+\href{https://arxiv.org/abs/2410.04769}{\texttt{arXiv:2410.04769}}.
+
+\bibitem[I]{Ivrii}
+V.~Ya. Ivrii,
+\emph{Second term of the spectral asymptotic expansion of the
+Laplace--Beltrami operator on manifolds with boundary},
+Funct. Anal. Appl. \textbf{14} (1980), 98--106.
+
+\bibitem[MZ]{MZ}
+S.~Merenkov and V.~Zharnitsky,
+\emph{Hausdorff dimension of three-period orbits in Birkhoff billiards},
+\href{https://arxiv.org/abs/1112.2745}{\texttt{arXiv:1112.2745}} (2011).
+
+\bibitem[P1]{P54}
+G.~Pólya, \emph{Mathematics and Plausible Reasoning}, Vols.~I--II,
+Princeton University Press, Princeton, NJ, 1954.
+
+\bibitem[P2]{P61}
+G.~Pólya, \emph{On the eigenvalues of vibrating membranes},
+Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\bibitem[R]{Rychlik}
+M.~Rychlik, \emph{Periodic orbits of the billiard ball map in a convex
+domain}, J. Differential Geom. \textbf{30} (1989), 191--205.
+
+\bibitem[TW]{TW}
+Quanyu Tang and Zuoqin Wang,
+\emph{Strict Dirichlet Pólya inequality for simply connected planar domains},
+\href{https://arxiv.org/abs/2610.13139}{\texttt{arXiv:2610.13139}} (2026).
+
+\bibitem[Va]{Vaaler}
+J.~D. Vaaler, \emph{Some extremal functions in Fourier analysis},
+Bull. Amer. Math. Soc. (N.S.) \textbf{12} (1985), 183--216.
+
+\bibitem[Vo]{Vorobets}
+Ya.~B. Vorobets, \emph{On the measure of the set of periodic points of a
+billiard}, Math. Notes \textbf{55} (1994), 455--460.
+
+\bibitem[WP]{WP}
+Peiwei Wu and Qian Peng,
+\emph{A uniform perimeter deficit for the Dirichlet counting function on planar convex domains},
+Zenodo, December 17, 2026.
+\href{https://doi.org/10.5281/zenodo.25319549}{\texttt{doi:10.5281/zenodo.25319549}}.
+
+\end{thebibliography}
+\end{document}
