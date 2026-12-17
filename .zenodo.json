@@ -5,18 +5,16 @@
   "creators": [
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliations": []
+      "orcid": "0009-0008-3096-1669"
     },
     {
       "name": "Peng, Qian",
       "orcid": "0009-0009-2486-2485",
-      "email": "qianpeng@student.unimelb.edu.au",
-      "affiliations": []
+      "email": "qianpeng@student.unimelb.edu.au"
     }
   ],
-  "description": "For bounded open convex bodies in each fixed dimension at least two, the Dirichlet counting function retains at least half of the negative second Weyl term, up to a uniform lower-order error, as frequency times inradius tends to infinity. No smoothness, curvature or eccentricity bound is imposed. The full two-term asymptotic holds along normalized Hausdorff-convergent sequences whose limit has a null set of periodic billiard rays, without a prescribed convergence rate. The proof combines unitary half-wave propagation, an average collision count and a boundary layer estimate. In dimension three, a surface deficit at large frequency times diameter yields strict Dirichlet Pólya inequalities above a uniform index and at every frequency for sufficiently elongated bodies. In every dimension at least three, a sufficiently large two-dimensional disk in wavelength units yields a surface deficit. The corresponding diameter estimate is equivalent to a strict Riesz mean bound of order one half in codimension one. Strict all-frequency Pólya is Hausdorff open, with a uniform relative neighborhood of all right convex prisms in dimension three.",
-  "version": "1.0.0",
+  "description": "For bounded open convex bodies in each fixed dimension at least two, the unsmoothed Dirichlet counting function retains at least half of the negative second Weyl term, up to a uniform lower-order error, as frequency times inradius tends to infinity. This extends the fixed smooth-domain boundary-error estimate of Safarov and Filonov without smoothness, curvature or eccentricity bounds. The full two-term asymptotic holds along normalized Hausdorff-convergent sequences whose limit has a null set of periodic billiard rays, with no prescribed convergence rate. The proof combines unitary half-wave propagation through individual regular impacts, a finite-time collision count and summable estimates on nearly flat boundary patches. A proof of the planar convex Dirichlet Pólya inequality by unitary boundary transport supplies the transverse estimate in dimension three. A surface deficit at large frequency times diameter then yields strict Dirichlet Pólya inequalities above a uniform index and at every frequency for sufficiently elongated three-dimensional bodies. In every dimension at least three, a sufficiently large two-dimensional disk in wavelength units yields a surface deficit. The corresponding diameter estimate is equivalent to a strict Riesz mean bound of order one half in codimension one. Strict all-frequency Pólya is Hausdorff open, with a uniform relative neighborhood of all right convex prisms in dimension three.",
+  "version": "1.1.0",
   "publication_date": "2026-12-17",
   "license": "MIT",
   "access_right": "open",
@@ -35,7 +33,7 @@
       "relation": "isSupplementedBy"
     },
     {
-      "identifier": "10.5281/zenodo.25319549",
+      "identifier": "10.5281/zenodo.25321093",
       "scheme": "doi",
       "relation": "references"
     }
